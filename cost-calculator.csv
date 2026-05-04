@@ -1,0 +1,48 @@
+Service,Resource,Quantity,Unit,Rate (USD),Period,Cost (USD),Notes
+EC2,t3.micro running (On-Demand),6,instances,0.0114,per hour,49.77,6 × 730 hrs/month × $0.0114
+EC2,t3.micro stopped,3,instances,0.00,per hour,0.00,No compute charge when stopped
+EBS,gp3 volume (running instances),6,8 GB volumes,0.088,per GB/month,4.22,6 × 8 GB × $0.088
+EBS,gp3 volume (stopped instances),3,8 GB volumes,0.088,per GB/month,2.11,3 × 8 GB × $0.088
+RDS,db.t4g.micro compute,1,instance,0.016,per hour,11.68,730 hrs/month × $0.016
+RDS,gp2 storage,20,GB,0.115,per GB/month,2.30,20 GB × $0.115
+S3,eric-borba-bootcamp-bucket-2026,1,bucket,0.023,per GB/month,0.00,9 Bytes ≈ $0
+CURRENT TOTAL,,,,,,,70.09,
+,,,,,,,,
+RESERVED INSTANCE COMPARISON (t3.micro - eu-central-1),,,,,,,,
+Pricing Model,Hourly Rate,Monthly Cost (per instance),Monthly Cost (6 instances),Annual Cost (6 instances),Savings vs On-Demand/month,,,
+On-Demand,$0.0114,$8.32,$49.77,$597.20,$0.00,,,
+1-yr No Upfront RI,$0.0069,$5.04,$30.46,$365.54,$19.31,,,
+Savings %,,,39%,,,,,
+,,,,,,,,
+OPTIMIZED SCENARIO (Conservative - 3 RIs + quick wins),,,,,,,,
+Service,Resource,Quantity,Unit,Rate (USD),Period,Cost (USD),Notes
+EC2,t3.micro On-Demand (3 remaining),3,instances,0.0114,per hour,24.89,3 on-demand remaining
+EC2,t3.micro Reserved 1yr No Upfront (3),3,instances,0.0069,per hour,15.23,3 stable instances on RI
+EC2,t3.micro stopped - TERMINATED,0,instances,0.00,per hour,0.00,Terminated
+EBS,gp3 volume (running instances),6,8 GB volumes,0.088,per GB/month,4.22,Unchanged
+EBS,gp3 volume (stopped - TERMINATED),0,8 GB volumes,0.088,per GB/month,0.00,Saved after termination
+RDS,db.t4g.micro (stopped 75% of time),1,instance,0.016,per hour,2.92,730 × 25% uptime
+RDS,gp2 storage,20,GB,0.115,per GB/month,2.30,Always applies when stopped
+S3,eric-borba-bootcamp-bucket-2026,1,bucket,0.023,per GB/month,0.00,No change
+OPTIMIZED TOTAL (Conservative),,,,,,,49.56,
+,,,,,,,,
+OPTIMIZED SCENARIO (Aggressive - all 6 RIs + quick wins),,,,,,,,
+EC2,t3.micro Reserved 1yr No Upfront (all 6),6,instances,0.0069,per hour,30.46,All 6 on RI
+EBS,gp3 volume (running),6,8 GB volumes,0.088,per GB/month,4.22,Unchanged
+EBS,gp3 volume (stopped - TERMINATED),0,8 GB volumes,0.00,per GB/month,0.00,Saved
+RDS,db.t4g.micro (stopped 75%),1,instance,0.016,per hour,2.92,730 × 25% uptime
+RDS,gp2 storage,20,GB,0.115,per GB/month,2.30,Always applies
+S3,eric-borba-bootcamp-bucket-2026,1,bucket,0.023,per GB/month,0.00,No change
+OPTIMIZED TOTAL (Aggressive),,,,,,,39.90,
+,,,,,,,,
+SAVINGS SUMMARY,,,,,,,,
+Optimization,Monthly Savings (USD),Annual Savings (USD),Notes,,,,,
+1. Terminate stopped instances (EBS),$2.11,$25.32,Immediate - no risk,,,,,
+2. Stop RDS when not in use (75%),$8.76,$105.12,Stop/start manually or on schedule,,,,,
+3. Reserved Instances (3 stable EC2),$9.66,$115.92,1-year commitment required,,,,,
+Total (Conservative - 3 RIs),$20.53,$246.36,,,,,
+Savings % (Conservative),29.3%,,,,,,
+,,,,,,,,
+3. Reserved Instances (all 6 EC2),$19.31,$231.72,1-year commitment required,,,,,
+Total (Aggressive - 6 RIs),$30.19,$362.28,,,,,
+Savings % (Aggressive),43.1%,,,,,,
