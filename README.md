@@ -1,8 +1,8 @@
-# Lab M2.10 - Cost Analysis and Optimization
+# Lab M2.10 - Cost Analysis and Optimization 
 
 **Repository:** [https://github.com/cloud-engineering-bootcamp/ce-lab-cost-analysis-optimization](https://github.com/cloud-engineering-bootcamp/ce-lab-cost-analysis-optimization)
 
-**Activity Type:** Individual  
+**Activity Type:** Individual
 **Estimated Time:** 30-45 minutes
 
 ## Learning Objectives
@@ -16,6 +16,7 @@
 ## Your Task
 
 Analyze your Week 2 AWS usage and create optimization plan:
+
 1. Review Cost Explorer for EC2 costs
 2. Calculate actual vs potential costs
 3. Identify specific optimizations
@@ -66,6 +67,7 @@ Projected monthly (4 weeks): ~$17
 ### 3. Optimization Opportunities
 
 **Opportunity 1: Stop unused instances**
+
 ```
 Found: 1 instance stopped but not terminated
 Optimization: Terminate if not needed
@@ -73,6 +75,7 @@ Savings: $0.64/month (EBS storage)
 ```
 
 **Opportunity 2: Right-size**
+
 ```
 Found: t3.small with 5% average CPU
 Optimization: Downgrade to t3.micro
@@ -80,6 +83,7 @@ Savings: $15/month (50% reduction)
 ```
 
 **Opportunity 3: Reserved pricing**
+
 ```
 Found: Instance runs 24/7 for >6 months predicted
 Optimization: 1-year Reserved Instance
@@ -89,6 +93,7 @@ Savings: ~$180/year (50% savings)
 ### 4. Create Optimization Plan
 
 **Template:**
+
 ```markdown
 # Cost Optimization Plan
 
@@ -133,6 +138,7 @@ aws ec2 delete-volume --volume-id vol-xxxxx
 **Submission Type:** GitHub Repository
 
 Create a **public** GitHub repository named `ce-lab-cost-optimization` containing:
+
 - `COST-ANALYSIS.md` - Current costs
 - `OPTIMIZATION-PLAN.md` - Your plan
 - `cost-calculator.xlsx` or `.csv` - Calculations
@@ -147,6 +153,7 @@ Create a **public** GitHub repository named `ce-lab-cost-optimization` containin
 - Compare Reserved vs On-Demand savings
 
 ## Grading: 100 points
+
 - Cost analysis accuracy: 25pts
 - Optimization identification: 25pts
 - Implementation: 25pts

@@ -1,0 +1,21 @@
+﻿Scenario,Resource,Current Quantity,Current Hours,Current Hourly Rate,Current Storage GiB,Storage Rate,Current IPv4 Hours,IPv4 Rate,Current Monthly Cost,Optimized Quantity,Optimized Hours,Optimized Hourly Rate,Optimized Storage GiB,Optimized IPv4 Hours,Optimized Monthly Cost,Monthly Savings,Savings Percentage,Notes,Source
+Historical Architecture,Bastion EC2,1,730,0.0208,0,0.08,0,0.005,=C2*D2*E2+F2*G2+H2*I2,0,0,0,0,0,=K2*L2*M2+N2*G2+O2*I2,=J2-P2,=Q2/J2,Remove only after managed access is tested,https://github.com/HafizAQ/ce-lab-architecture-documentation
+Historical Architecture,Web EC2,1,730,0.0208,0,0.08,0,0.005,=C3*D3*E3+F3*G3+H3*I3,1,160,0.0104,0,0,=K3*L3*M3+N3*G3+O3*I3,=J3-P3,=Q3/J3,Right-size and operate during lab hours,https://github.com/cloud-engineering-bootcamp/ce-lab-cost-analysis-optimization
+Historical Architecture,Application EC2,1,730,0.0416,0,0.08,0,0.005,=C4*D4*E4+F4*G4+H4*I4,1,160,0.0208,0,0,=K4*L4*M4+N4*G4+O4*I4,=J4-P4,=Q4/J4,Lab-model right-sizing requires utilization evidence,https://github.com/HafizAQ/ce-lab-architecture-documentation
+Historical Architecture,Database EC2,1,730,0.0416,0,0.08,0,0.005,=C5*D5*E5+F5*G5+H5*I5,1,160,0.0208,0,0,=K5*L5*M5+N5*G5+O5*I5,=J5-P5,=Q5/J5,Lab-model right-sizing; production needs memory and disk evidence,https://github.com/HafizAQ/ce-lab-architecture-documentation
+Historical Architecture,Root EBS,0,0,0,32,0.08,0,0.005,=C6*D6*E6+F6*G6+H6*I6,0,0,0,24,0,=K6*L6*M6+N6*G6+O6*I6,=J6-P6,=Q6/J6,Remove one 8 GiB root volume with bastion,https://aws.amazon.com/ebs/pricing/
+Historical Architecture,Public IPv4,0,0,0,0,0.08,730,0.005,=C7*D7*E7+F7*G7+H7*I7,0,0,0,0,0,=K7*L7*M7+N7*G7+O7*I7,=J7-P7,=Q7/J7,Release when no longer needed,https://aws.amazon.com/vpc/pricing/
+Historical Architecture,TOTAL,,,,,,,,=SUM(J2:J7),,,,,,=SUM(P2:P7),=J8-P8,=Q8/J8,Full non-production optimization model,
+Historical Architecture,ANNUAL SAVINGS,,,,,,,,,,,,,,,=Q8*12,,Expected result: 1044.888,
+
+Minimal Proof,EC2,1,730,0.0208,0,0.08,0,0.005,=C11*D11*E11+F11*G11+H11*I11,1,730,0.0104,0,0,=K11*L11*M11+N11*G11+O11*I11,=J11-P11,=Q11/J11,Right-size t3.small to t3.micro,https://github.com/cloud-engineering-bootcamp/ce-lab-cost-analysis-optimization
+Minimal Proof,Root EBS,0,0,0,8,0.08,0,0.005,=C12*D12*E12+F12*G12+H12*I12,0,0,0,8,0,=K12*L12*M12+N12*G12+O12*I12,=J12-P12,=Q12/J12,Root storage remains,https://aws.amazon.com/ebs/pricing/
+Minimal Proof,Unattached EBS,0,0,0,1,0.08,0,0.005,=C13*D13*E13+F13*G13+H13*I13,0,0,0,0,0,=K13*L13*M13+N13*G13+O13*I13,=J13-P13,=Q13/J13,Delete after verifying the volume ID and data,https://aws.amazon.com/ebs/pricing/
+Minimal Proof,TOTAL,,,,,,,,=SUM(J11:J13),,,,,,=SUM(P11:P13),=J14-P14,=Q14/J14,Expected result: 48.24% saving,
+Minimal Proof,ANNUAL SAVINGS,,,,,,,,,,,,,,,=Q14*12,,Expected result: 92.064,
+
+Minimal Proof + Schedule,EC2,1,730,0.0208,0,0.08,0,0.005,=C17*D17*E17+F17*G17+H17*I17,1,160,0.0104,0,0,=K17*L17*M17+N17*G17+O17*I17,=J17-P17,=Q17/J17,Right-size and operate 160 hours/month,https://github.com/cloud-engineering-bootcamp/ce-lab-cost-analysis-optimization
+Minimal Proof + Schedule,Root EBS,0,0,0,8,0.08,0,0.005,=C18*D18*E18+F18*G18+H18*I18,0,0,0,8,0,=K18*L18*M18+N18*G18+O18*I18,=J18-P18,=Q18/J18,Storage remains while instance is stopped,https://aws.amazon.com/ebs/pricing/
+Minimal Proof + Schedule,Unattached EBS,0,0,0,1,0.08,0,0.005,=C19*D19*E19+F19*G19+H19*I19,0,0,0,0,0,=K19*L19*M19+N19*G19+O19*I19,=J19-P19,=Q19/J19,Deleted,https://aws.amazon.com/ebs/pricing/
+Minimal Proof + Schedule,TOTAL,,,,,,,,=SUM(J17:J19),,,,,,=SUM(P17:P19),=J20-P20,=Q20/J20,Expected result: 85.51% saving,
+Minimal Proof + Schedule,ANNUAL SAVINGS,,,,,,,,,,,,,,,=Q20*12,,Expected result: 163.20,
